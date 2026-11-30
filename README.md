@@ -1,4 +1,4 @@
-# 🔥 Promethean Triad — Workspace Kelompok 5 (Praktikum Alpro)
+# Promethean Triad — Workspace Kelompok 5 (Praktikum Algoritma dan Dasar Pemrograman)
 
 Selamat datang di ruang kerja kolaborasi **Izal, Iko, dan Hilma**!  
 Repositori ini kita gunakan bersama untuk menyimpan arsip mentahan kode **Laporan Praktikum Algoritma & Pemrograman** sekaligus menjadi tempat kita membangun **Project Akhir**.
@@ -18,15 +18,18 @@ Supaya kita tidak perlu lagi kirim-kirim file kode lewat WhatsApp atau bingung m
 
 1. Buka browser dan unduh **Git for Windows** di situs resmi:  
    👉 [https://git-scm.com/downloads/win](https://git-scm.com/downloads/win) *(klik tulisan **"Click here to download"** di bagian paling atas)*.
-2. Buka file installer yang sudah terunduh, lalu klik **Next** terus sampai tombol **Install** muncul *(biarkan semua pengaturan bawaan apa adanya, tidak perlu diubah)*. Setelah selesai, klik **Finish**.
-3. Sekarang, kenalkan nama dan email akun GitHub kamu ke laptop:
+   
+3. Buka file installer yang sudah terunduh, lalu klik **Next** terus sampai tombol **Install** muncul *(biarkan semua pengaturan bawaan apa adanya, tidak perlu diubah)*. Setelah selesai, klik **Finish**.
+
+4. Sekarang, kenalkan nama dan email akun GitHub kamu ke laptop:
    * Tekan tombol **Windows** di keyboard, ketik `cmd`, lalu buka **Command Prompt**.
    * Ketik dua perintah di bawah ini satu per satu lalu tekan **Enter** *(ganti isi di dalam tanda kutip dengan data milikmu)*:
      ```bash
      git config --global user.name "Nama Lengkap Kamu"
      git config --global user.email "email-akun-github-kamu@gmail.com"
      ```
-4. **Cek keberhasilan:** Ketik `git --version` lalu tekan **Enter**. Jika muncul tulisan seperti `git version 2.xx.x`, berarti **Tahap 1 Selesai!**
+     
+5. **Cek keberhasilan:** Ketik `git --version` lalu tekan **Enter**. Jika muncul tulisan seperti `git version 2.xx.x`, berarti **Tahap 1 Selesai!**
 
 ---
 
@@ -34,14 +37,17 @@ Supaya kita tidak perlu lagi kirim-kirim file kode lewat WhatsApp atau bingung m
 
 1. Unduh **VS Code** di situs resmi:  
    👉 [https://code.visualstudio.com/](https://code.visualstudio.com/) *(klik tombol biru **Download for Windows**)*.
+   
 2. Jalankan file instalasinya:
    * Pilih **I accept the agreement** $\rightarrow$ klik **Next**.
    * **Tips penting:** Saat muncul halaman *Select Additional Tasks*, centang semua kotak **Add "Open with Code"** agar nanti kamu bisa membuka folder proyek lewat klik kanan $\rightarrow$ klik **Next** $\rightarrow$ **Install** $\rightarrow$ **Finish**.
+   
 3. **Pasang 2 Ekstensi Wajib di VS Code:**
    * Buka aplikasi **VS Code**.
    * Tekan tombol **`Ctrl + Shift + X`** di keyboard untuk membuka menu **Extensions** (ikon 4 kotak di bilah paling kiri).
    * Ketik **`C/C++`** di kolom pencarian atas, cari yang dibuat oleh **Microsoft**, lalu klik tombol biru **Install**.
    * Hapus pencarian tadi, ketik **`Code Runner`**, cari yang dibuat oleh **Jun Han**, lalu klik **Install**.
+   
 4. **Atur Supaya Program Bisa Menerima Input Keyboard (`cin >>`):**
    * Di dalam VS Code, tekan tombol **`Ctrl + ,`** (Control dan koma) untuk membuka **Settings**.
    * Ketik **`run in terminal`** di kolom pencarian paling atas.
@@ -58,8 +64,11 @@ VS Code hanyalah tempat mengetik kode. Agar kode C++ bisa dijalankan menjadi pro
 ### Langkah 3.1 — Pasang Aplikasi MSYS2
 1. Buka situs resmi MSYS2:  
    👉 [https://www.msys2.org/](https://www.msys2.org/)
+   
 2. Klik tombol hijau **Download the installer** (file bernama `msys2-x86_64-xxxxxxxx.exe`).
+
 3. Jalankan installer tersebut, klik **Next** terus sampai selesai *(pastikan folder instalasinya tetap di **`C:\msys64`**)*.
+
 4. Pada layar terakhir, biarkan kotak **Run MSYS2 now** tercentang lalu klik **Finish**. Sebuah jendela terminal berwarna hitam/ungu (**MSYS2 UCRT64**) akan otomatis terbuka.
 
 ### Langkah 3.2 — Unduh Paket Compiler C++ (`g++`)
@@ -67,27 +76,36 @@ VS Code hanyalah tempat mengetik kode. Agar kode C++ bisa dijalankan menjadi pro
    ```bash
    pacman -S --needed base-devel mingw-w64-ucrt-x86_64-toolchain
    ```
+   
 2. Terminal akan bertanya: `Enter a selection (default=all):` $\rightarrow$ langsung tekan **Enter** saja.
+
 3. Terminal akan bertanya lagi: `Proceed with installation? [Y/n]` $\rightarrow$ ketik **`Y`** lalu tekan **Enter**.
+
 4. Tunggu proses pengunduhan dan pemasangan hingga selesai dan kursor kembali siap diketik *(sekitar 2–5 menit tergantung kecepatan internet)*. Setelah selesai, tutup jendela MSYS2.
 
 ### Langkah 3.3 — Daftarkan Compiler ke Windows (Environment Variables)
 Langkah ini wajib agar VS Code dan Windows tahu di mana letak *compiler* C++ yang baru saja diinstal:
 1. Tekan tombol **Windows** di keyboard, ketik **`env`**, lalu klik **Edit the system environment variables**.
+
 2. Pada jendela *System Properties* yang muncul, klik tombol **Environment Variables...** di pojok kanan bawah.
+
 3. Perhatikan kotak bagian bawah yang berjudul **System variables**. Gulir ke bawah, cari dan klik baris bertuliskan **`Path`**, lalu klik tombol **Edit...**.
+
 4. Klik tombol **New** di pojok kanan atas, lalu tempelkan alamat folder berikut persis tanpa spasi tambahan:
    ```text
    C:\msys64\ucrt64\bin
    ```
+   
 5. Klik **OK** pada jendela *Edit environment variable*, klik **OK** lagi pada jendela *Environment Variables*, dan klik **OK** sekali lagi pada *System Properties*.
 
 ### Langkah 3.4 — Verifikasi Compiler
 1. Buka **Command Prompt (CMD)** yang baru *(tutup CMD lama jika masih terbuka)*.
+
 2. Ketik perintah berikut lalu tekan **Enter**:
    ```bash
    g++ --version
    ```
+   
 3. Jika muncul informasi versi seperti `g++.exe (Rev..., Built by MSYS2 project) 14.x.x`, selamat! **Semua alat tempur di laptopmu sudah 100% terpasang!**
 
 ---
@@ -96,6 +114,7 @@ Langkah ini wajib agar VS Code dan Windows tahu di mana letak *compiler* C++ yan
 
 Sebelum menghubungkan GitHub, pastikan tombol *Run* di VS Code sudah lancar:
 1. Buat satu folder kosong di desktop/dokumen dengan nama `tes-cpp`, lalu buka folder tersebut di **VS Code** (**File $\rightarrow$ Open Folder...**).
+
 2. Buat file baru bernama `coba.cpp`, lalu tulis kode singkat ini:
    ```cpp
    #include <iostream>
@@ -109,7 +128,9 @@ Sebelum menghubungkan GitHub, pastikan tombol *Run* di VS Code sudah lancar:
        return 0;
    }
    ```
+   
 3. Klik ikon **Play (`▶`)** di pojok kanan atas layar VS Code.
+
 4. Panel **Terminal** di bagian bawah akan muncul dan memintamu mengetik nama. Ketik namamu lalu tekan **Enter**. Jika muncul balasan halo, berarti VS Code dan *compiler*-mu sudah siap tempur! *(Folder `tes-cpp` ini boleh dihapus setelah selesai).*
 
 ---
@@ -118,16 +139,20 @@ Sebelum menghubungkan GitHub, pastikan tombol *Run* di VS Code sudah lancar:
 
 Sekarang kita tarik folder kelompok dari GitHub ke laptopmu *(cukup dilakukan 1 kali)*:
 1. Buka **VS Code** (tutup dulu folder lain jika ada).
+
 2. Tekan **`Ctrl + ~`** *(tombol gelombang di sebelah kiri angka 1)* untuk membuka panel **Terminal** di bagian bawah.
+
 3. Pindah ke folder tempat kamu biasa menyimpan tugas kuliah (misalnya ke drive `D:`):
    ```bash
    D:
    ```
+   
 4. Unduh (*clone*) repositori kelompok kita dengan mengetik:
    ```bash
    git clone [https://github.com/USERNAME-IZAL/promethean-triad.git](https://github.com/USERNAME-IZAL/promethean-triad.git)
    ```
    *(Jika muncul jendela pop-up login GitHub di browser, cukup klik **Sign in with your browser** $\rightarrow$ **Authorize**).*
+   
 5. Setelah selesai, buka folder tersebut di VS Code: klik **File $\rightarrow$ Open Folder...** $\rightarrow$ pilih folder **`promethean-triad`**.
 
 ---
