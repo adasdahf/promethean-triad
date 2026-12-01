@@ -1,4 +1,4 @@
-# Promethean Triad — Workspace Kelompok 5 (Praktikum Algoritma dan Dasar Pemrograman)
+# Tra-ya — Workspace Kelompok 5 (Praktikum Algoritma dan Dasar Pemrograman)
 
 Selamat datang di ruang kerja kolaborasi **Izal, Iko, dan Hilma**!  
 Repositori ini kita gunakan bersama untuk menyimpan arsip mentahan kode **Laporan Praktikum Algoritma & Pemrograman** sekaligus menjadi tempat kita membangun **Project Akhir**.
